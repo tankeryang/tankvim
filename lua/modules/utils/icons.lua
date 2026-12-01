@@ -7,14 +7,14 @@ local data = {
 		Case = "󰬶",
 		Class = "󰠱",
 		Color = "󰏘",
-		Constant = "󰏿",
+		Constant = "",
 		Constructor = "",
 		Continue = "󰞘",
 		Declaration = "󰙠",
 		Delete = "󱟁",
 		Enum = "",
 		EnumMember = "",
-		Event = "",
+		Event = "",
 		Field = "󰇽",
 		File = "󰈙",
 		Folder = "󰉋",
@@ -25,11 +25,11 @@ local data = {
 		Keyword = "󰌋",
 		List = "󰅪",
 		Loop = "󰑖",
-		Method = "󰆧",
-		Module = "",
+		Method = "",
+		Module = "",
 		Namespace = "󰌗",
 		Operator = "󰆕",
-		Package = "",
+		Package = "󰏖",
 		Property = "󰜢",
 		Reference = "",
 		Regex = "",
@@ -41,8 +41,8 @@ local data = {
 		TypeParameter = "󰅲",
 		Undefined = "",
 		Unit = "",
-		Value = "󰎠",
-		Variable = "",
+		Value = "󰆧",
+		Variable = "",
 		-- ccls-specific icons
 		Macro = "",
 		Parameter = "",
@@ -54,7 +54,7 @@ local data = {
 		Array = "󰅪",
 		Boolean = "",
 		Null = "󰟢",
-		Number = "",
+		Number = "󰎠",
 		Object = "󰅩",
 		String = "󰉿",
 	},
@@ -185,25 +185,17 @@ local data = {
 	},
 	cmp = {
 		buffer = "󰉿",
+		copilot = "",
+		copilot_alt = "",
 		latex_symbols = "",
 		luasnip = "󰃐",
 		nvim_lsp = "",
-		nvim_lua = "",
-		orgmode = "",
 		path = "",
 		spell = "󰓆",
 		tmux = "",
 		treesitter = "",
 		undefined = "",
-		-- Add source-specific icons here
-		codeium = "",
-		Codeium = "",
-		copilot = "",
-		copilot_alt = "",
-		Copilot = "",
-		Copilot_alt = "",
-		TabNine = "",
-		cmp_tabnine = "",
+		ripgrep = "󱎸",
 	},
 	dap = {
 		Breakpoint = "󰝥",
@@ -220,10 +212,15 @@ local data = {
 		Stopped = "",
 		Terminate = "󰝤",
 	},
+	aichat = {
+		Chat = "󱜸",
+		Copilot = "",
+		Me = "",
+	},
 }
 
 ---Get a specific icon set.
----@param category "kind"|"type"|"documents"|"git"|"ui"|"diagnostics"|"misc"|"cmp"|"dap"
+---@param category "kind"|"type"|"documents"|"git"|"ui"|"diagnostics"|"misc"|"cmp"|"dap"|"aichat"
 ---@param add_space? boolean @Add trailing whitespace after the icon.
 function icons.get(category, add_space)
 	if add_space then

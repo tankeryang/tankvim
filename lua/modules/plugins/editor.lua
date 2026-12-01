@@ -22,6 +22,7 @@ editor["m4xshen/autoclose.nvim"] = {
 editor["pteroctopus/faster.nvim"] = {
 	lazy = false,
 	cond = require("core.settings").load_big_files_faster,
+	config = require("editor.faster"),
 }
 editor["ojroques/nvim-bufdel"] = {
 	lazy = true,
@@ -92,17 +93,21 @@ editor["MagicDuck/grug-far.nvim"] = {
 --                  :treesitter related plugins                    --
 ----------------------------------------------------------------------
 editor["nvim-treesitter/nvim-treesitter"] = {
-	lazy = true,
+	lazy = false, -- nvim-ts cannot lazy load now
+	branch = "main",
 	build = function()
-		if #vim.api.nvim_list_uis() > 0 then
+		if #vim.api.nvim_list_uis() > 0 and require("modules.utils.treesitter").can_build_parsers() then
 			vim.api.nvim_command([[TSUpdate]])
 		end
 	end,
-	event = "BufReadPre",
 	config = require("editor.treesitter"),
 	dependencies = {
 		{ "mfussenegger/nvim-treehopper" },
-		{ "nvim-treesitter/nvim-treesitter-textobjects" },
+		{
+			"nvim-treesitter/nvim-treesitter-textobjects",
+			branch = "main",
+			config = require("editor.ts-textobjects"),
+		},
 		{
 			"andymass/vim-matchup",
 			init = require("editor.matchup"),
@@ -113,6 +118,7 @@ editor["nvim-treesitter/nvim-treesitter"] = {
 		},
 		{
 			"hiphish/rainbow-delimiters.nvim",
+			submodules = false,
 			config = require("editor.rainbow_delims"),
 		},
 		{
